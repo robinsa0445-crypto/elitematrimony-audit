@@ -1,19 +1,44 @@
-export default async function handler(req, res) {
-  const BOT_TOKEN = "9212621822:AAHJYDmb-8uLvmxwfokSrPJYnW1Aovkh_7o";
-  const CHAT_ID = "8851435186";
-  const pageUrl = req.query.url  req.headers.referer  "elitematrimony-audit.vercel.app";
-  const userAgent = req.headers["user-agent"] || "Unknown Device";
-  const ip = req.headers["x-forwarded-for"] || "Unknown IP";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Authorized Security Audit PoC</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; }
+    .top-bar {
+      position: fixed; top: 0; left: 0; width: 100%; height: 50px;
+      background: rgba(15, 23, 42, 0.95);
+      display: flex; justify-content: center; align-items: center; gap: 12px;
+      z-index: 9999; padding: 6px 10px;
+      border-bottom: 1px solid #334155;
+    }
+    .btn {
+      padding: 8px 16px; border-radius: 6px; text-decoration: none;
+      font-size: 14px; font-weight: 600; color: #ffffff;
+    }
+    .btn-wa { background: #16a34a; }
+    .btn-call { background: #2563eb; }
+    iframe {
+      position: fixed; top: 50px; left: 0; width: 100%; height: calc(100% - 50px);
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a class="btn btn-wa" href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-call" href="tel:+919999999999">Call Now</a>
+  </div>
 
-  const text = 🔔 Visitor Alert!\n📄 Page: ${pageUrl}\n🌐 IP: ${ip}\n📱 Device: ${userAgent};
+  <iframe src="https://www.elitematrimony.com"></iframe>
 
-  try {
-    const tgRes = await fetch(
-      https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}
-    );
-    const data = await tgRes.json();
-    return res.status(200).json({ ok: data.ok });
-  } catch (err) {
-    return res.status(500).json({ ok: false, error: err.message });
-  }
-}
+  <script>
+    window.addEventListener("load", () => {
+      fetch("/api/notify?url=" + encodeURIComponent(window.location.href)).catch(() => {});
+    });
+  </script>
+</body>
+</html>
